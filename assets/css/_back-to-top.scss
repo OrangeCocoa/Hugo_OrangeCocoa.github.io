@@ -1,0 +1,23 @@
+@use "variables" as v;
+
+.page-top {
+    width: 70px;
+    height: 70px;
+    position: fixed;
+    right: v.$space-md;
+    bottom: v.$space-md;
+    background: #000;
+    opacity: 0.6;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.page-top::before {
+    content: "↑";
+    font-size: 50px;
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}

@@ -1,0 +1,12 @@
+@use "variables" as v;
+
+.post-box > .mb-2,
+.post-box-tags,
+.post-box-meta,
+.post-box-meta > div {
+    padding-block: v.$space-sm;
+}
+
+.post-box-tag {
+    font-size: v.$font-small;
+}

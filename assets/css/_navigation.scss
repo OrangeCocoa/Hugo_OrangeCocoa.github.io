@@ -1,0 +1,52 @@
+@use "variables" as v;
+
+#global-navi-bg {
+    margin: auto;
+    padding: 0;
+    border-top: v.$nav-border;
+    border-bottom: v.$nav-border;
+    background-color: v.$nav-background;
+    background-position: left center;
+    line-height: 1.125rem;
+    height: v.$nav-height;
+}
+
+ul#global-navi {
+    display: table;
+    margin: auto;
+    padding: 0;
+    text-align: center;
+    list-style-type: none;
+}
+
+ul#global-navi li {
+    margin: 0;
+    padding: 0;
+    display: table-cell;
+    width: 160px;
+}
+
+ul#global-navi li a {
+    border-left: v.$nav-border;
+    border-right: v.$nav-border;
+    padding: 9px 20px;
+    display: block;
+    position: relative;
+    color: v.$nav-text;
+    font-size: 18px;
+    background-position: left center;
+    text-decoration: none;
+    height: v.$nav-height;
+}
+
+ul#global-navi li a:hover,
+ul#global-navi li.current a {
+    color: v.$nav-active-text;
+    background-color: v.$nav-text;
+    background-position: left center;
+}
+
+ul#global-navi li a#navi-item {
+    font-size: 14px;
+    font-weight: bold;
+}

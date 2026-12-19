@@ -1,0 +1,29 @@
+@use "variables" as v;
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#main {
+    flex: 1;
+}
+
+// :where() で詳細度を抑え、Bulma のクラスによる余白指定を優先する。
+div:where(.section > .container, .container > .columns, .column > .columns, #search) {
+    padding-block: v.$space-sm;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid gray;
+    padding: v.$space-md;
+}

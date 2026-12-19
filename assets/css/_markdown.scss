@@ -1,0 +1,28 @@
+@use "variables" as v;
+
+div:where(.page-contents-body .highlight, .page-contents-body .svg-container, .page-contents-body > div[style]) {
+    padding-block: v.$space-sm;
+}
+
+.indent {
+    padding-left: 1rem;
+}
+
+.deco_background_blue,
+.deco_background_red,
+.deco_background_black {
+    color: #fff;
+    padding: 0.1em 0.2em;
+}
+
+.deco_background_blue {
+    background-color: #596679;
+}
+
+.deco_background_red {
+    background-color: #ee6666;
+}
+
+.deco_background_black {
+    background-color: #000;
+}
