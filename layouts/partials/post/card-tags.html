@@ -1,0 +1,9 @@
+{{- with .post.GetTerms "tags" -}}
+<div class="post-box-tags">
+    {{ range . }}
+    <span class="{{ cond $.isTerm "post-tag post-box-tag mr-2" "post-tag mr-2 post-box-tag" }}">
+        <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+    </span>
+    {{ end }}
+</div>
+{{- end -}}
