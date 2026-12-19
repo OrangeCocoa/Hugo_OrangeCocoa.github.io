@@ -1,5 +1,6 @@
 {{ define "main" }}
 <section class="section">
+    <h1 class="is-sr-only">記事一覧</h1>
     <div class="container">
         <div class="columns">
             <div class="column is-10 is-offset-1">
@@ -17,11 +18,11 @@
                         </div>
                     </div>
 
-                    <div class="column is-4 is-hidden-mobile">
+                    <aside class="column is-4 is-hidden-mobile" aria-label="記事の分類">
                         {{ with .Site.Taxonomies.categories }}
                         <div class="card">
                             <header class="card-header is-primary">
-                                <p class="card-header-title">カテゴリ一覧</p>
+                                <h2 class="card-header-title">カテゴリ一覧</h2>
                             </header>
                             <div class="card-content">
                                 <div class="content">
@@ -42,7 +43,7 @@
                         {{ with .Site.Taxonomies.tags }}
                         <div class="card">
                             <header class="card-header">
-                                <p class="card-header-title">タグ一覧</p>
+                                <h2 class="card-header-title">タグ一覧</h2>
                             </header>
                             <div class="card-content">
                                 <div class="field is-grouped is-grouped-multiline">
@@ -60,7 +61,7 @@
                             </div>
                         </div>
                         {{ end }}
-                    </div>
+                    </aside>
                 </div>
             </div>
         </div>

@@ -1,20 +1,21 @@
 {{ define "main" }}
 <section class="section">
+    <h1 class="is-sr-only">{{ .Title }}の記事一覧</h1>
     <div class="container">
         <div class="columns">
             <div class="column is-8 is-offset-2">
                 {{ if eq .Data.Singular "category" }}
-                <nav class="breadcrumb is-centered is-medium" aria-label="breadcrumbs">
+                <nav class="breadcrumb is-centered is-medium" aria-label="パンくず">
                 <ul>
                     <li><a href="{{ .Parent.RelPermalink }}">カテゴリ</a></li>
-                    <li class="is-active"><a href="#">{{ .Data.Term }}</a></li>
+                    <li class="is-active"><a href="{{ .RelPermalink }}" aria-current="page">{{ .Data.Term }}</a></li>
                 </ul>
                 </nav>
                 {{ else if eq .Data.Singular "tag" }}
-                <nav class="breadcrumb is-centered is-medium" aria-label="breadcrumbs">
+                <nav class="breadcrumb is-centered is-medium" aria-label="パンくず">
                 <ul>
                     <li><a href="{{ .Parent.RelPermalink }}">タグ</a></li>
-                    <li class="is-active"><a href="#">{{ .Data.Term }}</a></li>
+                    <li class="is-active"><a href="{{ .RelPermalink }}" aria-current="page">{{ .Data.Term }}</a></li>
                 </ul>
                 </nav>
                 {{ end }}

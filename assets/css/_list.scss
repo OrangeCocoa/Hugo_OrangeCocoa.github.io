@@ -1,6 +1,7 @@
 @use "variables" as v;
 
-div:where(.infomation-head, .post-lists, .post-lists + .pt-5, .post-archive) {
+h1:where(.container > .infomation-head),
+div:where(.post-lists, .post-lists + .pt-5, .post-archive) {
     padding-block: v.$space-sm;
 }
 
@@ -18,11 +19,18 @@ div:where(.column > .card, .card-content > .content, .card-content .container,
     text-align: center;
 }
 
-.infomation-head {
+.infomation-head,
+.content .infomation-head {
     font-size: x-large;
     font-weight: bold;
     text-align: center;
     margin-bottom: 1%;
+}
+
+.content .infomation-head {
+    color: inherit;
+    line-height: inherit;
+    margin-bottom: var(--bulma-content-block-margin-bottom);
 }
 
 .infotable {
@@ -33,4 +41,9 @@ div:where(.column > .card, .card-content > .content, .card-content .container,
     border: 1px solid #000;
     display: block;
     overflow-y: scroll;
+}
+
+.post-archive h2 {
+    font-size: 1.5em;
+    margin-bottom: 0.6666em;
 }

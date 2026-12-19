@@ -1,8 +1,8 @@
 {{ define "main" }}
-<section class="section">
+<article class="section">
     <div class="container">
-        <div class="page-contents-date">{{ .Date.Format "2006.01.02" }}</div>
-        <div class="page-contents-title">{{ .Title }}</div>
+        <div class="page-contents-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
+        <h1 class="page-contents-title">{{ .Title }}</h1>
         <div>
             {{ range .GetTerms "tags" }}
             <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
@@ -31,5 +31,5 @@
         </script>
         <noscript>Please enable JavaScript to view the comments powered by giscus.</noscript>
     </div>
-</section>
+</article>
 {{ end }}

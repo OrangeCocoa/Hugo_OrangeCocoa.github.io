@@ -4,9 +4,9 @@
 <body>
     {{ partial "header.html" . }}
     {{ partial "tag-sections/nav.html" . }}
-    <section id="main">
+    <main id="main">
         {{ block "main" . }}{{ end }}
-    </section>
+    </main>
     {{ partial "footer.html"}}
     {{ partial "backtotop.html"}}
 </body>
