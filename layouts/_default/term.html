@@ -23,7 +23,7 @@
                 {{ range $paginator.Pages }}
                     {{ partial "post/card.html" (dict "post" . "isTerm" true) }}
             {{ end }}
-            {{ partial "paginator.html" . }}
+            {{ partial "paginator.html" $paginator }}
             </div>
         </div>
         <div class="column is-2"></div>
