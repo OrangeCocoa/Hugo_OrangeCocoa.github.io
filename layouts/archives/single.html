@@ -1,5 +1,6 @@
 {{ define "main" }}
 <section class="section">
+    <h1 class="is-sr-only">{{ .Title }}</h1>
     <div class="container content">
         <div class="columns">
             <div class="column is-8 is-offset-2">
@@ -7,15 +8,15 @@
                     {{ $posts := where .Site.RegularPages "Type" "posts" }}
                     {{ range $posts.GroupByDate "2006" }}
                     <div class="box container">
-                        <h3>{{ .Key }}
+                        <h2>{{ .Key }}
                             <span class="tag is-medium is-pulled-right">
                             {{ len .Pages }}
                             </span>
-                        </h3>
+                        </h2>
                         <ul class="listing">
                         {{ range .Pages }}
                         <li>
-                            <span class="is-family-monospace">{{ .Date.Format "2006/01/02" }} </span>
+                            <time class="is-family-monospace" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }} </time>
                             <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a>
                         </li>
                         {{ end }}

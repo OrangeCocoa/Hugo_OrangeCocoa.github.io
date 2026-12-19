@@ -1,7 +1,7 @@
 {{ $pag := . }}
 {{ if gt $pag.TotalPages 1 -}}
-<nav class="pagination is-centered" role="navigation" aria-label="pagination">
-    <a class="pagination-previous" {{ if $pag.HasPrev }} href="{{ $pag.Prev.URL }}" {{ else }} href="#" disabled {{ end }}>
+<nav class="pagination is-centered" aria-label="ページ送り">
+    <a class="pagination-previous{{ if not $pag.HasPrev }} is-disabled{{ end }}" {{ if $pag.HasPrev }} href="{{ $pag.Prev.URL }}" {{ else }} aria-disabled="true" {{ end }}>
         Prev
     </a>
     <ul class="pagination-list">
@@ -22,14 +22,14 @@
         {{- if $showNumber }}
         <li>
             <a class="pagination-link {{ if eq . $pag }}is-current{{ end }}"
-            href="{{ .URL }}">{{ .PageNumber }}</a>
+            href="{{ .URL }}"{{ if eq . $pag }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
         </li>
         {{- else if $shouldEllipse }}
         <li><span class="pagination-ellipsis">&hellip;</span></li>
         {{- end -}}
         {{- end }}
     </ul>
-    <a class="pagination-next" {{ if $pag.HasNext }} href="{{ $pag.Next.URL }}" {{ else }} href="#" disabled {{ end }}>
+    <a class="pagination-next{{ if not $pag.HasNext }} is-disabled{{ end }}" {{ if $pag.HasNext }} href="{{ $pag.Next.URL }}" {{ else }} aria-disabled="true" {{ end }}>
         Next
     </a>
 </nav>

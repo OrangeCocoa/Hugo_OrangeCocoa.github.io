@@ -1,11 +1,11 @@
 {{- $isTerm := .isTerm -}}
 {{- $tags := partial "post/card-tags.html" . -}}
 {{- with .post }}
-<div class="box post-box">
+<article class="box post-box">
     <div class="mb-2">
-        {{ .Date.Format "2006/01/02" }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
         <br>
-        <a href="{{ .RelPermalink }}" class="title {{ cond $isTerm "is-size-5" "is-5" }}">{{ .Title }}</a>
+        <h2 class="is-inline"><a href="{{ .RelPermalink }}" class="title {{ cond $isTerm "is-size-5" "is-5" }}">{{ .Title }}</a></h2>
     </div>
     {{/* タグ・カテゴリ別一覧ではタグもメタ情報の内側に表示する */}}
     {{ if not $isTerm }}{{ $tags }}{{ end }}
@@ -21,5 +21,5 @@
             {{ end }}
         </div>
     </div>
-</div>
+</article>
 {{ end -}}
