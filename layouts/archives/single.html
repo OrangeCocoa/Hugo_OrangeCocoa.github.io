@@ -4,7 +4,8 @@
         <div class="columns">
             <div class="column is-8 is-offset-2">
                 <div class="post-archive">
-                    {{ range (where (where .Site.Pages "Type" "posts") "Kind" "page").GroupByDate "2006" }}
+                    {{ $posts := where .Site.RegularPages "Type" "posts" }}
+                    {{ range $posts.GroupByDate "2006" }}
                     <div class="box container">
                         <h3>{{ .Key }}
                             <span class="tag is-medium is-pulled-right">

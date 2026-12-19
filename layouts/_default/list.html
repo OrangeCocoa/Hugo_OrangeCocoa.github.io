@@ -6,7 +6,8 @@
                 <div class="columns">
                     <div class="column is-8">
                         <div class="post-lists">
-                            {{ $paginator := .Paginate (where (where .Site.Pages "Type" "posts") "Kind" "page") }}
+                            {{ $posts := where .Site.RegularPages "Type" "posts" }}
+                            {{ $paginator := .Paginate $posts }}
                             {{ range $paginator.Pages }}
                             {{ partial "post/card.html" (dict "post" . "isTerm" false) }}
                             {{ end }}
@@ -17,14 +18,14 @@
                     </div>
 
                     <div class="column is-4 is-hidden-mobile">
-                        {{ if .Site.Taxonomies.categories }}
+                        {{ with .Site.Taxonomies.categories }}
                         <div class="card">
                             <header class="card-header is-primary">
                                 <p class="card-header-title">カテゴリ一覧</p>
                             </header>
                             <div class="card-content">
                                 <div class="content">
-                                    {{ range .Site.Taxonomies.categories.ByCount }}
+                                    {{ range .ByCount }}
                                     <div class="container mb-2">
                                         <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
                                         <span class="tag is-pulled-right">
@@ -38,14 +39,14 @@
                         <br>
                         {{ end }}
                         
-                        {{ if .Site.Taxonomies.tags }}
+                        {{ with .Site.Taxonomies.tags }}
                         <div class="card">
                             <header class="card-header">
                                 <p class="card-header-title">タグ一覧</p>
                             </header>
                             <div class="card-content">
                                 <div class="field is-grouped is-grouped-multiline">
-                                    {{ range .Site.Taxonomies.tags.ByCount }}
+                                    {{ range .ByCount }}
                                     <div class="control">
                                         <div class="tags has-addons">
                                             <a class="tag" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>

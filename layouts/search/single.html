@@ -16,9 +16,8 @@
       <div class="column is-8 is-offset-2">
         <p class="infomation-head">サイト内検索</p>
         <br>
-        {{- $page := .Site.GetPage "/" -}}
-        <link href="{{- $page.RelPermalink -}}pagefind/pagefind-ui.css" rel="stylesheet">
-        <script src="{{- $page.RelPermalink -}}pagefind/pagefind-ui.js"></script>
+        <link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
+        <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
         <div id="search"></div>
         <script>
             window.addEventListener('DOMContentLoaded', (event) => {

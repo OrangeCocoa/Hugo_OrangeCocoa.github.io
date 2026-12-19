@@ -6,25 +6,26 @@
                 {{ if eq .Data.Singular "category" }}
                 <nav class="breadcrumb is-centered is-medium" aria-label="breadcrumbs">
                 <ul>
-                    <li><a href={{"categories" | relURL}}>カテゴリ</a></li>
+                    <li><a href="{{ .Parent.RelPermalink }}">カテゴリ</a></li>
                     <li class="is-active"><a href="#">{{ .Data.Term }}</a></li>
                 </ul>
                 </nav>
                 {{ else if eq .Data.Singular "tag" }}
                 <nav class="breadcrumb is-centered is-medium" aria-label="breadcrumbs">
                 <ul>
-                    <li><a href="{{"tags" | relURL}}">タグ</a></li>
+                    <li><a href="{{ .Parent.RelPermalink }}">タグ</a></li>
                     <li class="is-active"><a href="#">{{ .Data.Term }}</a></li>
                 </ul>
                 </nav>
                 {{ end }}
                 <div class="post-lists">
-                {{ $paginator := .Paginate (where .Data.Pages "Type" "posts") (.Site.Params.termPaginate | default 10) }}
-                {{ range $paginator.Pages }}
-                    {{ partial "post/card.html" (dict "post" . "isTerm" true) }}
-            {{ end }}
-            {{ partial "paginator.html" $paginator }}
-            </div>
+                    {{ $posts := where .RegularPages "Type" "posts" }}
+                    {{ $paginator := .Paginate $posts (.Site.Params.termPaginate | default 10) }}
+                    {{ range $paginator.Pages }}
+                        {{ partial "post/card.html" (dict "post" . "isTerm" true) }}
+                    {{ end }}
+                    {{ partial "paginator.html" $paginator }}
+                </div>
         </div>
         <div class="column is-2"></div>
         </div>

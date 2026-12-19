@@ -4,8 +4,8 @@
         <div class="page-contents-date">{{ .Date.Format "2006.01.02" }}</div>
         <div class="page-contents-title">{{ .Title }}</div>
         <div>
-            {{ range .Params.tags }}
-            <a href="{{ $.Site.BaseURL }}/tags/{{ . | urlize}}">#{{ . }}</a>
+            {{ range .GetTerms "tags" }}
+            <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
             {{ end }}
         </div>
         <div class="page-contents-body">
