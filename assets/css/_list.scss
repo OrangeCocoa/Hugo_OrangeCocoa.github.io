@@ -1,49 +1,86 @@
 @use "variables" as v;
 
-h1:where(.container > .infomation-head),
-div:where(.post-lists, .post-lists + .pt-5, .post-archive) {
-    padding-block: v.$space-sm;
+.site-sidebar {
+    display: grid;
+    gap: 16px;
+    .surface { overflow: hidden; }
+    h2 { background: v.$tint; padding: 12px 20px; font-size: 18px; }
 }
-
-// カテゴリ・タグ一覧とサイドバー
-header:where(.card-header) {
-    padding-block: 1%;
-}
-
-div:where(.column > .card, .card-content > .content, .card-content .container,
-          .card-content .field, .card-content .control, .card-content .tags) {
-    padding-block: v.$space-sm;
-}
-
-.trophy-card {
+.profile {
+    background: #19213d;
+    color: #fff;
     text-align: center;
+    padding: 24px 16px 18px;
+    font-size: 14px;
+    a:hover { color: #ffdeaa; }
+    strong { display: block; color: inherit; font: bold 24px/1.2 Georgia, serif; margin-bottom: 6px; }
+    dl { display: flex; margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff38; }
+    dl div { display: flex; flex-direction: column-reverse; flex: 1; }
+    dl div + div { border-left: 1px solid #ffffff45; }
+    dt { font-size: 13px; }
+    dd { font: bold 25px Georgia, serif; color: #ffd89e; }
 }
-
-.infomation-head,
-.content .infomation-head {
-    font-size: x-large;
+.category-row, .archive-year h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 20px;
     font-weight: bold;
-    text-align: center;
-    margin-bottom: 1%;
+    span { white-space: nowrap; font-size: 14px; color: v.$muted; }
 }
-
-.content .infomation-head {
-    color: inherit;
-    line-height: inherit;
-    margin-bottom: var(--bulma-content-block-margin-bottom);
+.site-sidebar .category-row { border-top: 1px solid v.$line; }
+.taxonomy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 14px;
+    a:hover { border-color: v.$accent; }
 }
-
-.infotable {
-    width: 100%;
-    height: 900px;
-    background-color: #fff;
-    font-size: v.$font-small;
-    border: 1px solid #000;
-    display: block;
-    overflow-y: scroll;
+.post-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    button {
+        border: none;
+        padding: 9px 24px;
+        background: none;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+        color: inherit;
+        &:hover { color: v.$link; }
+    }
 }
-
-.post-archive h2 {
-    font-size: 1.5em;
-    margin-bottom: 0.6666em;
+.archive-link { display: block; text-align: center; margin-top: 32px; font-size: 14px; }
+.archive-year {
+    overflow: hidden;
+    margin-bottom: 20px;
+    h2 { background: v.$tint; font-size: 20px; }
+}
+.archive-row {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 20px;
+    font-weight: bold;
+    border-top: 1px solid v.$line;
+    .post-icon { width: 34px; height: 34px; font-size: 18px; border-radius: 8px; }
+    &:hover { background: #fffaf5; }
+}
+.search-box {
+    padding: clamp(16px, 3vw, 30px);
+    --pagefind-ui-primary: #{v.$link};
+    --pagefind-ui-text: #{v.$ink};
+    --pagefind-ui-background: white;
+    --pagefind-ui-border: #{v.$line};
+    --pagefind-ui-border-radius: 10px;
+    --pagefind-ui-font: inherit;
+    input { width: 100%; }
+}
+@media (max-width: v.$mobile) {
+    .post-filters { gap: 0; }
+    .post-filters button { flex: 1; padding: 9px 0; font-size: 14px; }
+    .archive-row { grid-template-columns: auto 1fr; padding: 13px; gap: 3px 12px; }
+    .archive-row .post-icon { grid-row: 1 / 3; }
 }

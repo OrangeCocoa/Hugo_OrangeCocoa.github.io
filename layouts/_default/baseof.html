@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="light">
 {{ partial "tag-sections/head.html" . }}
 <body>
     {{ partial "header.html" . }}
-    {{ partial "tag-sections/nav.html" . }}
-    <main id="main">
-        {{ block "main" . }}{{ end }}
-    </main>
-    {{ partial "footer.html"}}
-    {{ partial "backtotop.html"}}
+    <div class="site-wrap site-layout">
+        <main id="main">
+            {{ block "main" . }}{{ end }}
+        </main>
+        {{ partial "sidebar.html" . }}
+    </div>
+    {{ partial "footer.html" . }}
+    {{ partial "backtotop.html" . }}
 </body>
 </html>

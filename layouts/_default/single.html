@@ -1,20 +1,15 @@
 {{ define "main" }}
-<article class="section">
-    <div class="container">
-        <div class="page-contents-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
-        <h1 class="page-contents-title">{{ .Title }}</h1>
-        <div>
-            {{ range .GetTerms "tags" }}
-            <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
-            {{ end }}
-        </div>
-        <div class="page-contents-body">
-            {{ .Content }}
-        </div>
-
+    <article class="surface reading">
+        <header class="article-heading">
+            {{ partial "post/icon.html" (partial "post/kind.html" .) }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+            {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            <h1>{{ .Title }}</h1>
+            {{ partial "post/card-tags.html" . }}
+        </header>
+        <div class="content page-contents-body">{{ .Content }}</div>
         {{ if .Site.Params.giscus.enabled }}
             {{ partial "post/comments.html" .Site.Params.giscus }}
         {{ end }}
-    </div>
-</article>
+    </article>
 {{ end }}

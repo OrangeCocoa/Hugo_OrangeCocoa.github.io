@@ -1,13 +1,18 @@
 {{ define "main" }}
-<section class="section">
-    <div class="container">
-        <h1 class="infomation-head">新着記事</h1>
-        <div class="post-lists">
-            {{ $posts := where .Site.RegularPages "Type" "posts" }}
-            {{ range first .Site.Params.recentPostsCount $posts.ByDate.Reverse }}
-            {{ partial "post/card.html" (dict "post" . "isTerm" false) }}
-            {{ end }}
-        </div>
+    <h1 class="page-heading">新着記事</h1>
+    <div class="post-filters" role="group" aria-label="記事の絞り込み" hidden>
+        {{ range slice "すべて" "トロコン" "攻略" "技術" }}
+            <button type="button" aria-pressed="{{ eq . "すべて" }}">{{ . }}</button>
+        {{ end }}
     </div>
-</section>
+    <div class="post-feed" aria-live="polite">
+        {{ $posts := (where .Site.RegularPages "Type" "posts").ByDate.Reverse }}
+        {{ with .Site.Params.recentPostsCount }}{{ $posts = first . $posts }}{{ end }}
+        {{ range $posts }}
+            {{ partial "post/card.html" . }}
+        {{ end }}
+        <p hidden>該当する記事はありません。</p>
+    </div>
+    <a class="archive-link" href="{{ "nav/archives/" | relURL }}">アーカイブを見る　→</a>
+    <script src="{{ (resources.Get "post-filter.js" | fingerprint).RelPermalink }}" defer></script>
 {{ end }}

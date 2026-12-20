@@ -4,11 +4,11 @@
     {{ with .Site.Params.googleSiteVerification }}
     <meta name="google-site-verification" content="{{ . }}" />
     {{ end }}
-    {{ with resources.Get "css/bulma.css" }}
+    {{ with resources.Get "css/bulma.css" | fingerprint }}
     <link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
     {{ end }}
     {{ $options := (dict "transpiler" "dartsass" "targetPath" "css/style.css") }}
-    {{ with resources.Get "css/custom.scss" | toCSS $options | minify }}
+    {{ with resources.Get "css/custom.scss" | toCSS $options | minify | fingerprint }}
     <link rel="stylesheet" type="text/css" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
     {{ end }}
     <title>{{ .Title }} | {{ .Site.Title }}</title>

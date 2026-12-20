@@ -1,0 +1,27 @@
+{{ $posts := where site.RegularPages "Type" "posts" }}
+<aside class="site-sidebar" aria-label="プロフィールと記事の分類" data-pagefind-ignore>
+    <section class="surface profile">
+        <a href="{{ "nav/about/" | relURL }}">
+            <strong>Orange Cocoa</strong>Game Programmer<br>C++ / C# / Unity
+        </a>
+        <dl>
+            <div><dt>トロコン</dt><dd>{{ len (where $posts "Params.tags" "intersect" (slice "トロフィー")) }}</dd></div>
+            <div><dt>記事</dt><dd>{{ len $posts }}</dd></div>
+            <div><dt>タグ</dt><dd>{{ len site.Taxonomies.tags }}</dd></div>
+        </dl>
+    </section>
+    <section class="surface">
+        <h2><a href="{{ "categories/" | relURL }}">カテゴリ</a></h2>
+        {{ range site.Taxonomies.categories.ByCount }}
+            <a class="category-row" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span>{{ .Count }}　›</span></a>
+        {{ end }}
+    </section>
+    <section class="surface">
+        <h2><a href="{{ "tags/" | relURL }}">タグ</a></h2>
+        <div class="tag-cloud">
+            {{ range site.Taxonomies.tags.ByCount }}
+                <a class="post-tag" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a>
+            {{ end }}
+        </div>
+    </section>
+</aside>

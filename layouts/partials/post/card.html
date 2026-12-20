@@ -1,25 +1,7 @@
-{{- $isTerm := .isTerm -}}
-{{- $tags := partial "post/card-tags.html" . -}}
-{{- with .post }}
-<article class="box post-box">
-    <div class="mb-2">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
-        <br>
-        <h2 class="is-inline"><a href="{{ .RelPermalink }}" class="title {{ cond $isTerm "is-size-5" "is-5" }}">{{ .Title }}</a></h2>
-    </div>
-    {{/* タグ・カテゴリ別一覧ではタグもメタ情報の内側に表示する */}}
-    {{ if not $isTerm }}{{ $tags }}{{ end }}
-    <div class="post-box-meta">
-        {{ if $isTerm }}{{ $tags }}{{ end }}
-        <div{{ if not $isTerm }} class="post-box-time"{{ end }}>
-            {{ with .GetTerms "categories" }} categories{{ if not $isTerm }}:{{ end }}
-                {{ range . }}
-                <span class="{{ cond $isTerm "post-tag mr-2 post-cat" "post-cat mr-2" }}">
-                    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-                </span>
-                {{ end }}
-            {{ end }}
-        </div>
-    </div>
+{{ $kind := partial "post/kind.html" . }}
+<article class="surface post-card" data-kind="{{ $kind }}">
+    {{ partial "post/icon.html" $kind }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ partial "post/card-tags.html" . }}
 </article>
-{{ end -}}

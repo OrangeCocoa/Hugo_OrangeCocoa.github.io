@@ -1,29 +1,56 @@
 @use "variables" as v;
 
-html {
-    scroll-behavior: smooth;
-    height: 100%;
+html { scroll-behavior: smooth; background: #f5f5fa; }
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: v.$ink;
+    font: 16px/1.65 "Yu Gothic UI", Meiryo, sans-serif;
 }
+a { color: inherit; }
+a:hover { color: v.$link; }
+:focus-visible { outline: 3px solid v.$accent; outline-offset: 3px; }
+[hidden] { display: none !important; }
 
-a:hover {
-    text-decoration: underline;
-}
-
-#main {
+.site-wrap { width: min(1152px, 92%); margin-inline: auto; }
+.site-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 36px;
     flex: 1;
+    align-items: start;
+    padding-block: 32px;
 }
-
-// :where() で詳細度を抑え、Bulma のクラスによる余白指定を優先する。
-div:where(.section > .container, .container > .columns, .column > .columns, #search) {
-    padding-block: v.$space-sm;
+#main { min-width: 0; overflow-wrap: anywhere; }
+.surface {
+    background: #fff;
+    border: 1px solid v.$line;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #15103006;
 }
-
-table {
-    border-collapse: collapse;
+.page-heading, .site-sidebar h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    &::before {
+        content: "";
+        flex: none;
+        width: 5px;
+        height: 1em;
+        border-radius: 3px;
+        background: v.$accent;
+    }
 }
+.page-heading { font-size: 26px; margin-bottom: 20px; }
+time { color: v.$muted; font: 15px/1.5 ui-monospace, monospace; }
 
-th,
-td {
-    border: 1px solid gray;
-    padding: v.$space-md;
+@media (max-width: 1050px) {
+    .site-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; }
+}
+@media (max-width: v.$mobile) {
+    .site-layout { grid-template-columns: minmax(0, 1fr); padding-block: 18px; gap: 30px; }
+    .page-heading { font-size: 23px; margin-bottom: 15px; }
+    time { font-size: 13px; }
 }

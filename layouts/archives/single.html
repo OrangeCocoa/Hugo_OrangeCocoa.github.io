@@ -1,31 +1,15 @@
 {{ define "main" }}
-<section class="section">
-    <h1 class="is-sr-only">{{ .Title }}</h1>
-    <div class="container content">
-        <div class="columns">
-            <div class="column is-8 is-offset-2">
-                <div class="post-archive">
-                    {{ $posts := where .Site.RegularPages "Type" "posts" }}
-                    {{ range $posts.GroupByDate "2006" }}
-                    <div class="box container">
-                        <h2>{{ .Key }}
-                            <span class="tag is-medium is-pulled-right">
-                            {{ len .Pages }}
-                            </span>
-                        </h2>
-                        <ul class="listing">
-                        {{ range .Pages }}
-                        <li>
-                            <time class="is-family-monospace" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }} </time>
-                            <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ .Title }}</a>
-                        </li>
-                        {{ end }}
-                        </ul>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+    <h1 class="page-heading">アーカイブ</h1>
+    {{ range (where .Site.RegularPages "Type" "posts").GroupByDate "2006" }}
+        <section class="surface archive-year">
+            <h2>{{ .Key }}年 <span>{{ len .Pages }} 件</span></h2>
+            {{ range .Pages }}
+                <a class="archive-row" href="{{ .RelPermalink }}">
+                    {{ partial "post/icon.html" (partial "post/kind.html" .) }}
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+                    <span>{{ .Title }}</span>
+                </a>
+            {{ end }}
+        </section>
+    {{ end }}
 {{ end }}

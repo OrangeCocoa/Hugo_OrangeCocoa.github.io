@@ -8,7 +8,7 @@ pluralizeListTitles = false
 
 [params]
   footerCopyright = "© 2024 OrangeCocoa All rights reserved."
-  recentPostsCount = 10 # トップの新着記事数
+  recentPostsCount = 20 # トップの新着記事数（0なら全記事を絞り込み対象にする）
   termPaginate = 10 # タグ・カテゴリ別一覧の1ページあたりの記事数
   googleSiteVerification = "h63xtNzB2lPdUWJQuarTUFRI-4cuaBkepZGUMW11GCw" # 空文字で認証タグを省略
 

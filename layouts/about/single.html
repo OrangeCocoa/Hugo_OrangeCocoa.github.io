@@ -1,10 +1,6 @@
 {{ define "main" }}
-<section class="section">
-    <div class="container">
-        <h1 class="page-contents-title">{{ .Title }}</h1>
-        <div class="page-contents-body">
-            {{ .Content }}
-        </div>
+    <h1 class="page-heading">{{ .Title }}</h1>
+    <div class="surface reading">
+        <div class="content page-contents-body">{{ .Content }}</div>
     </div>
-</section>
 {{ end }}

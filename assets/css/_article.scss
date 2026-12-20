@@ -1,24 +1,33 @@
 @use "variables" as v;
 
-.page-contents-date,
-.page-contents-title,
-.page-contents-title + div:where(:not(.page-contents-body)) {
-    padding-block: v.$space-sm;
+.reading { padding: clamp(18px, 3vw, 38px); }
+.article-heading {
+    border-bottom: 1px solid v.$line;
+    padding-bottom: 24px;
+    margin-bottom: 26px;
+    position: relative;
+    padding-left: 68px;
+    .post-icon { position: absolute; top: 0; left: 0; }
+    @media (max-width: v.$mobile) {
+        padding-left: 0;
+        .post-icon { position: static; display: inline-grid; vertical-align: middle; margin-right: 8px; }
+    }
+    > a { font-size: 14px; margin-left: 8px; color: v.$link; }
+    h1 { font-size: clamp(21px, 2vw, 30px); font-weight: bold; line-height: 1.45; margin: 10px 0 14px; }
 }
-
-.page-contents-date {
-    width: 15%;
-}
-
-.page-contents-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-top: v.$space-md;
-}
-
-.page-contents-body {
-    background-color: #fff;
-    margin-top: v.$space-md;
-    padding: 3% 5%;
-    border-radius: 10px;
+.page-contents-body.content {
+    line-height: 1.95;
+    a { color: v.$link; text-decoration: underline; text-underline-offset: 3px; }
+    h2, h3, h4 { color: v.$ink; line-height: 1.55; }
+    h2 { border-left: 5px solid v.$accent; padding-left: 12px; font-size: 1.45em; }
+    h3 { font-size: 1.25em; }
+    h4 { font-size: 1.1em; }
+    div, iframe, img, svg { max-width: 100%; }
+    img { height: auto; border-radius: 8px; }
+    pre, table { overflow-x: auto; }
+    pre { border-radius: 10px; line-height: 1.65; }
+    table { display: block; white-space: nowrap; }
+    th, td { border: 1px solid v.$line; }
+    th { background: v.$tint; }
+    blockquote { border-color: v.$accent; background: #fff7ed; }
 }

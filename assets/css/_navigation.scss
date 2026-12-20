@@ -1,52 +1,25 @@
 @use "variables" as v;
 
-#global-navi-bg {
-    margin: auto;
-    padding: 0;
-    border-top: v.$nav-border;
-    border-bottom: v.$nav-border;
-    background-color: v.$nav-background;
-    background-position: left center;
-    line-height: 1.125rem;
-    height: v.$nav-height;
+.site-nav {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 6px;
+    a { display: flex; padding: 9px 14px; font: bold 17px Georgia, serif; }
+    @media (max-width: v.$mobile) {
+        margin: auto;
+        gap: 0;
+        a { font-size: 14px; padding: 8px; }
+    }
 }
-
-ul#global-navi {
-    display: table;
-    margin: auto;
-    padding: 0;
-    text-align: center;
-    list-style-type: none;
+.site-nav a[aria-current], .post-filters button[aria-pressed=true] {
+    background: v.$accent;
+    color: #201021;
+    border-radius: 8px;
 }
-
-ul#global-navi li {
-    margin: 0;
-    padding: 0;
-    display: table-cell;
-    width: 160px;
-}
-
-ul#global-navi li a {
-    border-left: v.$nav-border;
-    border-right: v.$nav-border;
-    padding: 9px 20px;
-    display: block;
-    position: relative;
-    color: v.$nav-text;
-    font-size: 18px;
-    background-position: left center;
-    text-decoration: none;
-    height: v.$nav-height;
-}
-
-ul#global-navi li a:hover,
-ul#global-navi li.current a {
-    color: v.$nav-active-text;
-    background-color: v.$nav-text;
-    background-position: left center;
-}
-
-ul#global-navi li a.navi-item {
-    font-size: 14px;
-    font-weight: bold;
+.term-nav { margin-bottom: 8px; color: v.$muted; }
+.pagination .pagination-link.is-current {
+    color: v.$navy;
+    background: v.$accent;
+    border-color: v.$accent;
 }

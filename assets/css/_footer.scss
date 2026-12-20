@@ -1,17 +1,9 @@
 @use "variables" as v;
 
-.footer {
-    box-shadow: 0 0 1.5rem 0 rgba(0, 0, 0, 0.1);
-    position: relative;
-    z-index: 1;
-
-    /*　範囲選択を禁止する*/
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-
-.footer > .content {
-    padding-block: v.$space-sm;
+.site-footer {
+    padding: 26px 16px;
+    border-top: 1px solid v.$line;
+    color: v.$muted;
+    text-align: center;
+    font-size: 13px;
 }

@@ -1,8 +1,15 @@
-
-<header class="hero is-dark shadow-hero">
-    <div class="header-container">
-        <div class="header-inner">
-            <div class="header-title">{{ .Site.Title }}</div>
-        </div>
+<header class="site-header">
+    <div class="site-wrap">
+        <a class="brand" href="{{ site.Home.RelPermalink }}">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="#ff902f" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+                <path d="M28 16h4a6 6 0 0 1 0 12h-5" fill="none"/>
+                <path d="M4 13h25v13q0 9-12 9T4 26z"/>
+                <ellipse cx="16.5" cy="13" rx="12.5" ry="3" fill="#613424"/>
+                <path d="M15 10Q12 1 28 1Q26 9 15 10" stroke="none"/>
+            </svg>
+            Orange Cocoa
+        </a>
+        <span class="site-subtitle">{{ site.Title }}</span>
+        {{ partial "tag-sections/nav.html" . }}
     </div>
 </header>
