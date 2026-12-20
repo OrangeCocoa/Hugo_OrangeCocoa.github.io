@@ -6,6 +6,28 @@ paginate = 10
 # セクション名を自動で複数形化するのを防ぐ
 pluralizeListTitles = false
 
+[params]
+  footerCopyright = "© 2024 OrangeCocoa All rights reserved."
+  recentPostsCount = 10 # トップの新着記事数
+  termPaginate = 10 # タグ・カテゴリ別一覧の1ページあたりの記事数
+  googleSiteVerification = "h63xtNzB2lPdUWJQuarTUFRI-4cuaBkepZGUMW11GCw" # 空文字で認証タグを省略
+
+# 記事のコメント欄。enabled = false で読み込みを停止
+[params.giscus]
+  enabled = true
+  repo = "OrangeCocoa/OrangeCocoa.github.io"
+  repoId = "R_kgDOMekbMw"
+  category = "Announcements"
+  categoryId = "DIC_kwDOMekbM84ChcLc"
+  mapping = "pathname"
+  strict = "0"
+  reactionsEnabled = "1"
+  emitMetadata = "0"
+  inputPosition = "top"
+  theme = "preferred_color_scheme"
+  lang = "ja"
+  loading = "lazy"
+
 # Markdown内でHTMLを直接書けるようになる
 [markup]
   [markup.goldmark]

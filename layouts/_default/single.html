@@ -11,25 +11,10 @@
         <div class="page-contents-body">
             {{ .Content }}
         </div>
-        
-        <!-- giscus コメント欄の追加-->
-        <script src="https://giscus.app/client.js"
-            data-repo="OrangeCocoa/OrangeCocoa.github.io"
-            data-repo-id="R_kgDOMekbMw"
-            data-category="Announcements"
-            data-category-id="DIC_kwDOMekbM84ChcLc"
-            data-mapping="pathname"
-            data-strict="0"
-            data-reactions-enabled="1"
-            data-emit-metadata="0"
-            data-input-position="top"
-            data-theme="preferred_color_scheme"
-            data-lang="ja"
-            data-loading="lazy"
-            crossorigin="anonymous"
-            async>
-        </script>
-        <noscript>Please enable JavaScript to view the comments powered by giscus.</noscript>
+
+        {{ if .Site.Params.giscus.enabled }}
+            {{ partial "post/comments.html" .Site.Params.giscus }}
+        {{ end }}
     </div>
 </article>
 {{ end }}

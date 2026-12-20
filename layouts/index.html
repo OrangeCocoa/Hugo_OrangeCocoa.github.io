@@ -4,7 +4,7 @@
         <h1 class="infomation-head">新着記事</h1>
         <div class="post-lists">
             {{ $posts := where .Site.RegularPages "Type" "posts" }}
-            {{ range first 10 $posts.ByDate.Reverse }}
+            {{ range first .Site.Params.recentPostsCount $posts.ByDate.Reverse }}
             {{ partial "post/card.html" (dict "post" . "isTerm" false) }}
             {{ end }}
         </div>

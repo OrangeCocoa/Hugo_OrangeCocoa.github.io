@@ -21,7 +21,7 @@
                 {{ end }}
                 <div class="post-lists">
                     {{ $posts := where .RegularPages "Type" "posts" }}
-                    {{ $paginator := .Paginate $posts (.Site.Params.termPaginate | default 10) }}
+                    {{ $paginator := .Paginate $posts .Site.Params.termPaginate }}
                     {{ range $paginator.Pages }}
                         {{ partial "post/card.html" (dict "post" . "isTerm" true) }}
                     {{ end }}
