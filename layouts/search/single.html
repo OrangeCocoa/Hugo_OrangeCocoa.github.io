@@ -1,31 +1,31 @@
 {{ define "main" }}
-<style>
-  body {
-    --pagefind-ui-primary: var(--bulma-primary);
-    --pagefind-ui-text: var(--bulma-text) ;
-    --pagefind-ui-background: var(--bulma-background);
-    --pagefind-ui-border: var(--bulma-border);
-    --pagefind-ui-border-radius: var(--bulma-radius);
-    --pagefind-ui-image-border-radius: var(--bulma-radius-small);
-  }
-</style>
-
-<section class="section">
-  <div class="container content">
-    <div class="columns">
-      <div class="column is-8 is-offset-2">
-        <h1 class="infomation-head">サイト内検索</h1>
-        <br>
-        <link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
-        <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
-        <div id="search"></div>
-        <script>
-            window.addEventListener('DOMContentLoaded', (event) => {
-                new PagefindUI({ element: "#search", showSubResults: true });
-            });
-        </script>
-      </div>
-    </div>
-  </div>
-</section>
+    <h1 class="page-heading">サイト内検索</h1>
+    <section class="surface search-box">
+        {{ if eq hugo.Environment "development" }}
+            {{/* Pagefind のインデックスはデプロイ時に生成される。 */}}
+            <label for="local-search">記事のタイトル・タグで検索</label>
+            <input class="input my-4" id="local-search" type="search" placeholder="キーワードを入力">
+            <div id="local-results" aria-live="polite">
+                {{ range (where .Site.RegularPages "Type" "posts").ByDate.Reverse }}
+                    {{ partial "post/card.html" . }}
+                {{ end }}
+                <p hidden>該当する記事はありません。</p>
+            </div>
+            <script>
+                const results = document.querySelectorAll('#local-results article');
+                document.querySelector('#local-search').addEventListener('input', event => {
+                    const query = event.target.value.trim().toLowerCase();
+                    for (const row of results) {
+                        row.hidden = !row.textContent.toLowerCase().includes(query);
+                    }
+                    document.querySelector('#local-results p').hidden = !!document.querySelector('#local-results article:not([hidden])');
+                });
+            </script>
+        {{ else }}
+            <link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
+            <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
+            <div id="search"></div>
+            <script>new PagefindUI({ element: "#search", showSubResults: true });</script>
+        {{ end }}
+    </section>
 {{ end }}

@@ -1,0 +1,9 @@
+{{ $kind := "ゲーム" }}
+{{ if in .Params.tags "トロフィー" }}
+    {{ $kind = "トロコン" }}
+{{ else if in .Params.tags "攻略" }}
+    {{ $kind = "攻略" }}
+{{ else if in .Params.categories "技術" }}
+    {{ $kind = "技術" }}
+{{ end }}
+{{ return $kind }}

@@ -1,11 +1,12 @@
-<div>
-    <nav id="global-navi-bg" aria-label="メインメニュー">
-        <ul id="global-navi">
-            {{ range .Site.Menus.main.ByWeight -}}
-            {{ .Pre }}
-            <li><a class="navi-item" href="{{ .URL }}" title="{{ .Identifier }}">{{- .Name -}}</a></li>
-            {{ .Post }}
-            {{- end }}
-        </ul>
-    </nav>
-</div>
+<nav class="site-nav" aria-label="メインメニュー">
+    {{ range .Site.Menus.main.ByWeight }}
+        {{ $active := eq $.RelPermalink (.URL | relURL) }}
+        <a href="{{ .URL | relURL }}" {{ if $active }}aria-current="page"{{ end }} {{ if eq .Identifier "search" }}aria-label="検索"{{ end }}>
+            {{ if eq .Identifier "search" }}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+            {{ else }}
+                {{ if eq .Identifier "index" }}Home{{ else }}{{ .Name }}{{ end }}
+            {{ end }}
+        </a>
+    {{ end }}
+</nav>
